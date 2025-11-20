@@ -1,0 +1,202 @@
+.contact-page {
+	font-family: "Poppins", sans-serif;
+	color: #333;
+}
+
+/* Hero section */
+.contact-hero {
+	height: calc(80vh); /* subtract navbar height */
+	background: url("../assets/hero.png") no-repeat center center/cover;
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	color: white;
+	padding-top: 100px; /* ensures it sits below navbar */
+}
+
+.contact-hero::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.5);
+}
+
+.contact-hero-content {
+	position: relative;
+	z-index: 2;
+	color: white;
+	max-width: 700px;
+	padding: 0 20px;
+}
+
+.contact-hero-content h1 {
+	font-size: 3rem;
+	margin-bottom: 15px;
+}
+
+.contact-hero-content p {
+	font-size: 1.2rem;
+}
+
+/* Contact Info */
+.contact-info {
+	padding: 60px 20px;
+	text-align: center;
+}
+
+.contact-info h2 {
+	font-size: 2rem;
+	margin-bottom: 30px;
+}
+
+.contact-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 25px;
+	justify-content: center;
+	align-items: stretch;
+	max-width: 900px;
+	margin: 0 auto;
+}
+
+.contact-card {
+	background: #f9f9f9;
+	border-radius: 10px;
+	padding: 25px;
+	box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+	transition: all 0.3s ease;
+}
+
+.contact-card:hover {
+	background: #0077ff;
+	color: white;
+	transform: translateY(-5px);
+}
+
+.contact-card a {
+	color: inherit;
+	text-decoration: none;
+	font-weight: 500;
+}
+
+/* Form */
+.contact-form {
+	background: #f5f5f5;
+	padding: 60px 20px;
+	text-align: center;
+}
+
+.contact-form h2 {
+	font-size: 2rem;
+	margin-bottom: 25px;
+}
+
+form {
+	max-width: 600px;
+	margin: 0 auto;
+	display: flex;
+	flex-direction: column;
+	gap: 15px;
+}
+
+input,
+textarea {
+	padding: 12px;
+	font-size: 1rem;
+	border-radius: 8px;
+	border: 1px solid #ccc;
+	resize: none;
+}
+
+.btncontact {
+	background: #0077ff;
+	color: white;
+	font-size: 1rem;
+	padding: 12px 20px;
+	border: none;
+	border-radius: 8px;
+	cursor: pointer;
+	transition: background 0.3s ease;
+}
+
+.btncontact:hover {
+	background: #005fcc;
+}
+/* === Phones (under 600px) === */
+@media (max-width: 600px) {
+	h1 {
+		font-size: 1.8rem;
+	}
+	p {
+		font-size: 1rem;
+	}
+
+	.hero,
+	.section-light,
+	.section-dark,
+	.pricing-hero,
+	.contact-hero,
+	.send-hero,
+	.about-hero {
+		height: auto;
+		padding: 60px 15px;
+		background-position: center;
+	}
+
+	.hero-content,
+	.about-hero-content,
+	.pricing-hero-content,
+	.contact-hero-content,
+	.send-hero-content {
+		padding: 20px;
+	}
+
+	.pricing-grid,
+	.contact-grid,
+	.values-grid {
+		grid-template-columns: 1fr;
+		padding: 20px;
+	}
+
+	.Navbar {
+		flex-direction: column;
+		height: auto;
+	}
+}
+
+/* === Tablets (601px–1024px) === */
+@media (max-width: 1024px) and (min-width: 601px) {
+	h1 {
+		font-size: 2.5rem;
+	}
+	p {
+		font-size: 1.1rem;
+	}
+
+	.pricing-grid,
+	.values-grid {
+		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+	}
+
+	.Navbar {
+		padding: 0 20px;
+	}
+}
+
+/* === Large Screens / TVs === */
+@media (min-width: 1440px) {
+	.hero-content h1 {
+		font-size: 4rem;
+	}
+	p {
+		font-size: 1.3rem;
+	}
+
+	.hero,
+	.section-light,
+	.section-dark {
+		height: 90vh;
+	}
+}

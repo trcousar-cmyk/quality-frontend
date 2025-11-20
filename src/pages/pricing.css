@@ -1,0 +1,196 @@
+/* HERO SECTION */
+.pricing-hero {
+	height: 80vh; /* matches SendCase and Contact hero height */
+	background: url("../assets/hero.png") no-repeat center center/cover;
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	color: white;
+	padding-top: 80px; /* ensures it sits below navbar */
+}
+
+/* Dark overlay for contrast (same as SendCase) */
+.pricing-hero::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.5); /* consistent overlay darkness */
+}
+
+/* Hero text content */
+.pricing-hero-content {
+	position: relative;
+	z-index: 2; /* keeps text above the overlay */
+	color: white;
+	max-width: 700px;
+	padding: 0 20px;
+}
+
+.pricing-hero-content h1 {
+	font-size: 3rem;
+	margin-bottom: 15px;
+}
+
+.pricing-hero-content p {
+	font-size: 1.2rem;
+	line-height: 1.6;
+	max-width: 700px;
+	margin: 0 auto;
+}
+
+.pricing-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+	gap: 25px;
+	padding: 40px 60px;
+	justify-content: center;
+	align-items: center;
+}
+
+.pricing-card {
+	position: relative;
+	background: white;
+	border-radius: 12px;
+	overflow: hidden;
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+	transition: transform 0.3s ease;
+}
+
+.pricing-card:hover {
+	transform: translateY(-5px);
+}
+
+/* Image container */
+.image-container {
+	position: relative;
+	overflow: hidden;
+}
+
+.image-container img {
+	width: 100%;
+	height: 250px;
+	object-fit: cover;
+	transition: all 0.4s ease;
+}
+
+/* Overlay effect */
+.image-container .overlay {
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.5);
+	opacity: 0;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	color: white;
+	font-size: 1.4rem;
+	font-weight: bold;
+	transition: opacity 0.4s ease;
+	text-align: center;
+}
+
+/* Hover darkens and reveals text */
+.image-container:hover img {
+	filter: brightness(60%);
+	transform: scale(1.05);
+}
+
+.image-container:hover .overlay {
+	opacity: 1;
+}
+
+/* Bottom details */
+.pricing-details {
+	text-align: center;
+	padding: 15px 10px 25px;
+}
+
+.description {
+	color: #555;
+	font-size: 0.95rem;
+	margin-top: 5px;
+}
+
+.price {
+	color: #555;
+	font-weight: bold;
+	margin-top: 8px;
+}
+/* === Phones (under 600px) === */
+@media (max-width: 600px) {
+	h1 {
+		font-size: 1.8rem;
+	}
+	p {
+		font-size: 1rem;
+	}
+
+	.hero,
+	.section-light,
+	.section-dark,
+	.pricing-hero,
+	.contact-hero,
+	.send-hero,
+	.about-hero {
+		height: auto;
+		padding: 60px 15px;
+		background-position: center;
+	}
+
+	.hero-content,
+	.about-hero-content,
+	.pricing-hero-content,
+	.contact-hero-content,
+	.send-hero-content {
+		padding: 20px;
+	}
+
+	.pricing-grid,
+	.contact-grid,
+	.values-grid {
+		grid-template-columns: 1fr;
+		padding: 20px;
+	}
+
+	.Navbar {
+		flex-direction: column;
+		height: auto;
+	}
+}
+
+/* === Tablets (601px–1024px) === */
+@media (max-width: 1024px) and (min-width: 601px) {
+	h1 {
+		font-size: 2.5rem;
+	}
+	p {
+		font-size: 1.1rem;
+	}
+
+	.pricing-grid,
+	.values-grid {
+		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+	}
+
+	.Navbar {
+		padding: 0 20px;
+	}
+}
+
+/* === Large Screens / TVs === */
+@media (min-width: 1440px) {
+	.hero-content h1 {
+		font-size: 4rem;
+	}
+	p {
+		font-size: 1.3rem;
+	}
+
+	.hero,
+	.section-light,
+	.section-dark {
+		height: 90vh;
+	}
+}

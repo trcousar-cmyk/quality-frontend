@@ -1,0 +1,188 @@
+.send-hero {
+	height: calc(80vh); /* subtract navbar height */
+	background: url("../assets/hero.png") no-repeat center center/cover;
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	color: white;
+	padding-top: 100px; /* ensures it sits below navbar */
+}
+
+.send-hero-2 {
+	height: calc(100vh); /* subtract navbar height */
+	background: url("../assets/hero.png") no-repeat center center/cover;
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	color: white;
+}
+.send-hero::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.5); /* dark overlay */
+}
+
+/* content above overlay */
+.send-hero-content {
+	position: relative;
+	z-index: 10;
+	text-align: center;
+}
+
+.send-hero-content h1 {
+	font-size: 3rem;
+	margin-bottom: 15px;
+}
+
+.send-hero-content p {
+	font-size: 1.2rem;
+	line-height: 1.6;
+	max-width: 700px;
+	margin: 0 auto;
+}
+
+/* Form Section */
+.form-section {
+	background: #f9f9f9;
+	padding: 60px 20px;
+}
+
+.form-container {
+	background: white;
+	max-width: 700px;
+	margin: 0 auto;
+	padding: 40px;
+	border-radius: 8px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.form-container h2 {
+	margin-bottom: 20px;
+	font-size: 2rem;
+	text-align: center;
+}
+
+form {
+	display: flex;
+	flex-direction: column;
+	gap: 15px;
+}
+
+label {
+	font-weight: bold;
+	margin-bottom: 5px;
+	text-align: left;
+}
+
+input,
+textarea {
+	padding: 12px;
+	border: 1px solid #ccc;
+	border-radius: 6px;
+	font-size: 1rem;
+	width: 100%;
+}
+
+textarea {
+	resize: vertical;
+	min-height: 100px;
+}
+
+.submit-button {
+	margin-top: 20px;
+	background: #0077ff;
+	color: white;
+	border: none;
+	padding: 12px;
+	border-radius: 6px;
+	font-size: 1rem;
+	font-weight: bold;
+	cursor: pointer;
+	transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.submit-button:hover {
+	transform: scale(1.05);
+	background: #005fcc;
+}
+/* === Phones (under 600px) === */
+@media (max-width: 600px) {
+	h1 {
+		font-size: 1.8rem;
+	}
+	p {
+		font-size: 1rem;
+	}
+
+	.hero,
+	.section-light,
+	.section-dark,
+	.pricing-hero,
+	.contact-hero,
+	.send-hero,
+	.about-hero {
+		height: calc(50vh); /* subtract navbar height */
+		padding: 60px 15px;
+		background-position: center;
+	}
+
+	.hero-content,
+	.about-hero-content,
+	.pricing-hero-content,
+	.contact-hero-content,
+	.send-hero-content {
+		padding: 20px;
+	}
+
+	.pricing-grid,
+	.contact-grid,
+	.values-grid {
+		grid-template-columns: 1fr;
+		padding: 20px;
+	}
+
+	.Navbar {
+		flex-direction: column;
+		height: auto;
+	}
+}
+
+/* === Tablets (601px–1024px) === */
+@media (max-width: 1024px) and (min-width: 601px) {
+	h1 {
+		font-size: 2.5rem;
+	}
+	p {
+		font-size: 1.1rem;
+	}
+
+	.pricing-grid,
+	.values-grid {
+		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+	}
+
+	.Navbar {
+		padding: 0 20px;
+	}
+}
+
+/* === Large Screens / TVs === */
+@media (min-width: 1440px) {
+	.hero-content h1 {
+		font-size: 4rem;
+	}
+	p {
+		font-size: 1.3rem;
+	}
+
+	.hero,
+	.section-light,
+	.section-dark {
+		height: 90vh;
+	}
+}

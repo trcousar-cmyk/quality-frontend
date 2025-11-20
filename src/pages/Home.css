@@ -1,0 +1,199 @@
+/* Make hero section background image */
+.hero2 {
+	height: calc(100vh - 80px); /* subtract navbar height */
+	background: url("../assets/hero.png") no-repeat center center/cover;
+	height: 100vh;
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	color: white;
+}
+.section-light2 {
+	background: url("../assets/recepitionlogo.png") no-repeat center center/cover;
+	height: 100vh;
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	color: white;
+}
+.section-dark2 {
+	background: url("../assets/backstorylogo.png") no-repeat center center/cover;
+	height: 100vh;
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	color: white;
+}
+
+/* Overlay for contrast hero section */
+.hero2::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.5);
+}
+/* Overlay for contrast  section-light section*/
+.section-light2::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.5);
+}
+/* Overlay for contrast  section-dark section*/
+.section-dark2::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.5);
+}
+
+/* Hero content stays above overlay */
+.hero-content {
+	position: relative;
+	z-index: 10;
+	text-align: center;
+}
+
+.hero-content h1 {
+	font-size: 3rem;
+	margin-bottom: 30px; /* increased space below title */
+	text-align: center;
+}
+
+.hero-content p {
+	font-size: 1.2rem;
+	margin-bottom: 40px;
+	text-align: center;
+	max-width: 700px; /* limits how wide it can get */
+	margin: 0 auto;
+	margin-bottom: 30px;
+}
+/* Sections */
+.section {
+	padding: 80px 20px;
+	text-align: center;
+}
+
+.h1 {
+	color: #f9f9f9;
+}
+.navbutton2 {
+	margin-top: 20px; /* adds breathing room above the button */
+	background: transparent;
+	font-size: 16px;
+	color: #fff;
+	border: 1px solid #fff;
+	padding: 10px 30px;
+	border-radius: 50px;
+	cursor: pointer;
+	color: #fff;
+	transition: width 0.3s ease-in-out;
+	position: relative;
+}
+
+.navbutton2::after {
+	content: "";
+	position: absolute;
+	width: 0%;
+	height: 2px;
+	bottom: -3px;
+	left: 0;
+	background-color: #fff;
+	transition: width 0.3s ease-in-out;
+}
+
+.navbutton2:hover {
+	transform: scale(1.2); /* smooth pop */
+	background: transparent;
+}
+.section {
+	opacity: 0;
+	transform: translateY(50px);
+	transition: all 0.8s ease-out;
+}
+
+.section.show {
+	opacity: 1;
+	transform: translateY(0);
+}
+/* Base hidden state */
+.section-light,
+.section-dark {
+	opacity: 0;
+	transform: translateY(50px); /* start slightly pushed down */
+	transition: all 0.8s ease-out;
+}
+
+/* Visible state */
+.section-light.show,
+.section-dark.show {
+	opacity: 1;
+	transform: translateY(0); /* slide into place */
+}
+/* === Phones (under 600px) === */
+@media (max-width: 600px) {
+	h1 {
+		font-size: 1.8rem;
+	}
+	p {
+		font-size: 1rem;
+	}
+	/* 
+	.hero,
+	.section-light,
+	.section-dark,
+	.pricing-hero,
+	.contact-hero,
+	.send-hero,
+	.about-hero {
+		height: auto;
+		padding: 60px 15px;
+		background-position: center;
+	} */
+
+	.hero-content,
+	.about-hero-content,
+	.pricing-hero-content,
+	.contact-hero-content,
+	.send-hero-content {
+		padding: 20px;
+	}
+
+	.pricing-grid,
+	.contact-grid,
+	.values-grid {
+		grid-template-columns: 1fr;
+		padding: 20px;
+	}
+}
+
+/* === Tablets (601px–1024px) === */
+@media (max-width: 1024px) and (min-width: 601px) {
+	h1 {
+		font-size: 2.5rem;
+	}
+	p {
+		font-size: 1.1rem;
+	}
+
+	.pricing-grid,
+	.values-grid {
+		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+	}
+}
+
+/* === Large Screens / TVs === */
+@media (min-width: 1440px) {
+	.hero-content h1 {
+		font-size: 4rem;
+	}
+	p {
+		font-size: 1.3rem;
+	}
+}

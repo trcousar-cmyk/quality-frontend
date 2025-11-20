@@ -1,0 +1,67 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html,
+body {
+	margin: 0;
+	padding: 0;
+	width: 100%;
+	min-height: 100%;
+	box-sizing: border-box;
+}
+
+* {
+	box-sizing: inherit;
+}
+
+body {
+	min-height: 100vh;
+}
+a {
+	text-decoration: none;
+	color: inherit;
+}
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	padding: 0;
+	font-family: "Poppins", sans-serif;
+	overflow-x: hidden;
+}
+
+/* Responsive text scaling */
+h1,
+h2,
+h3,
+p,
+button,
+a {
+	word-wrap: break-word;
+}
+.back-to-top {
+	position: fixed;
+	bottom: 40px;
+	right: 40px;
+	background: white;
+	color: #333;
+	border: none;
+	border-radius: 50%;
+	width: 45px;
+	height: 45px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+	transition: all 0.3s ease;
+	z-index: 999;
+}
+
+.back-to-top:hover {
+	transform: scale(1.1);
+	background-color: #005fcc;
+}
